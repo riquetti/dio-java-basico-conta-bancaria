@@ -1,6 +1,5 @@
 package org.luis.contabancariabasica;
 
-import java.math.BigDecimal;
 import java.util.Locale;
 import java.util.Scanner;
 
@@ -10,27 +9,30 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         scanner.useLocale(Locale.US);
 
-        System.out.println("=== Criação de Conta Bancária ===");
+        System.out.println("=== Criação de ContaCorrente Bancária ===");
 
-        System.out.print("Digite o número da conta: ");
-        Integer numeroConta = scanner.nextInt();
+        Cliente luis = new Cliente();
+        luis.setNome("luis");
+        Cliente pedro = new Cliente();
+        pedro.setNome("pedro");
 
-        System.out.print("Digite a agência: ");
-        String agencia = scanner.next();
+        Banco banco = new Banco();
+        banco.adicionarCliente(luis);
+        banco.adicionarCliente(pedro);
 
-        scanner.nextLine(); // limpa o buffer
+        Conta cc = new ContaCorrente(luis);
+        Conta ccPedro = new ContaCorrente(pedro);
+        cc.depositar(100.0);
+        Conta poupanca = new ContaPoupanca(luis);
+        Conta poupancaPedro = new ContaPoupanca(pedro);
+        cc.transferir(80.0, poupanca);
 
-        System.out.print("Digite o nome do cliente: ");
-        String cliente = scanner.nextLine();
+        cc.imprimirExtrato();
+        ccPedro.imprimirExtrato();
+        poupanca.imprimirExtrato();
+        poupancaPedro.imprimirExtrato();
 
-        System.out.print("Digite o saldo inicial: ");
-        BigDecimal saldo = scanner.nextBigDecimal();
-
-        Conta conta = new Conta(numeroConta, agencia, cliente, saldo);
-
-        System.out.println("\nConta criada com sucesso!");
-        System.out.println("------------------------------");
-        System.out.println(conta);
+        banco.imprimirClientes();
 
         scanner.close();
     }

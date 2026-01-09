@@ -2,25 +2,54 @@ package org.luis.contabancariabasica;
 
 import java.math.BigDecimal;
 
-public class Conta {
+public abstract class Conta implements IConta {
 
-    private Integer numero;
-    private String agencia;
-    private String cliente;
-    private BigDecimal saldo;
+    protected static final Integer AGENCIA_PADRAO = 1;
+    private static Integer SEQUENCIAL = 1;
 
-    public Conta(Integer numero, String conta, String cliente, BigDecimal saldo) {
-        this.numero = numero;
-        this.agencia = conta;
+    protected Integer agencia;
+    protected Integer numero;
+    protected Double saldo = 0.0;
+    protected Cliente cliente;
+
+    public Conta(Cliente cliente) {
+        this.agencia = Conta.AGENCIA_PADRAO;
+        this.numero = SEQUENCIAL++;
         this.cliente = cliente;
-        this.saldo = saldo;
     }
 
     @Override
-    public String toString() {
-        return String.format(
-                "Conta: %d%nAgência: %s%nCliente: %s%nSaldo: R$ %.2f",
-                numero, agencia, cliente, saldo
-        );
+    public void sacar(Double valor) {
+        this.saldo -= valor;
+    }
+
+    @Override
+    public void depositar(Double valor) {
+        this.saldo += valor;
+    }
+
+    protected void imprimirInfosComuns() {
+        System.out.printf("Conta: %s\n", this.cliente.getNome());
+        System.out.printf("Agencia: %d\n", this.agencia);
+        System.out.printf("Número: %d\n", this.numero);
+        System.out.printf("Saldo: %.2f\n", this.saldo);
+    }
+
+    @Override
+    public void transferir(Double valor, Conta contaDestino) {
+        this.sacar(valor);
+        contaDestino.depositar(valor);
+    }
+
+    public Integer getAgencia() {
+        return agencia;
+    }
+
+    public Integer getNumero() {
+        return numero;
+    }
+
+    public Double getSaldo() {
+        return saldo;
     }
 }
